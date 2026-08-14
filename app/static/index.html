@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Application Agent</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div class="brand-name">
+                    <h2>CareerFlow</h2>
+                    <span>AI JOB AGENT</span>
+                </div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#dashboard" class="nav-item active" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#profile" class="nav-item" id="nav-profile">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>Candidate Profile</span>
+                </a>
+                <a href="#match" class="nav-item" id="nav-match">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Job Matcher</span>
+                </a>
+                <a href="#history" class="nav-item" id="nav-history">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Application History</span>
+                </a>
+                <a href="#settings" class="nav-item" id="nav-settings">
+                    <i class="fa-solid fa-gears"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="user-badge" id="profile-short-badge">
+                <div class="avatar"><i class="fa-solid fa-circle-user"></i></div>
+                <div class="user-info">
+                    <span class="user-name" id="badge-user-name">Guest User</span>
+                    <span class="user-role" id="badge-user-email">seeker@career.flow</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-wrapper">
+            
+            <!-- Dashboard Page -->
+            <section id="page-dashboard" class="page-section active">
+                <header class="page-header">
+                    <div>
+                        <h1>Dashboard</h1>
+                        <p class="subtitle">Overview of your automated career pipeline</p>
+                    </div>
+                    <div class="header-actions">
+                        <span class="status-indicator running" id="worker-status-banner">
+                            <span class="dot"></span> Agent Active
+                        </span>
+                    </div>
+                </header>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fa-solid fa-magnifying-glass"></i></div>
+                        <div class="stat-details">
+                            <h3 id="stat-discovered">0</h3>
+                            <span>Jobs Analyzed</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-bullseye"></i></div>
+                        <div class="stat-details">
+                            <h3 id="stat-strong">0</h3>
+                            <span>Strong Matches (>80%)</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-paper-plane"></i></div>
+                        <div class="stat-details">
+                            <h3 id="stat-submitted">0</h3>
+                            <span>Applications Submitted</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fa-solid fa-spinner"></i></div>
+                        <div class="stat-details">
+                            <h3 id="stat-queue">0</h3>
+                            <span>Queue Backlog</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Worker Active Monitor -->
+                <div class="glass-card active-monitor-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-microchip"></i> Agent Activity Monitor</h2>
+                        <span class="badge" id="monitor-badge">IDLE</span>
+                    </div>
+                    <div class="monitor-content" id="monitor-idle-state">
+                        <div class="empty-state">
+                            <i class="fa-solid fa-bed"></i>
+                            <h3>Agent is resting</h3>
+                            <p>Queue up a job description or URL in the <strong>Job Matcher</strong> tab to start tailoring documents.</p>
+                            <a href="#match" class="btn btn-primary" onclick="navigateToPage('match')">Find & Match Jobs</a>
+                        </div>
+                    </div>
+                    <div class="monitor-content hidden" id="monitor-active-state">
+                        <div class="active-task-detail">
+                            <div class="task-info">
+                                <h3 id="active-task-title">Senior Python Developer</h3>
+                                <p id="active-task-company">Example Technologies</p>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-header">
+                                    <span id="active-task-step">TAILORING RESUME</span>
+                                    <span id="active-task-percent">70%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="active-task-progress" style="width: 70%"></div>
+                                </div>
+                                <p class="progress-message" id="active-task-message">Tailoring resume content for ATS scoring keywords...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities & Live Logs -->
+                <div class="dashboard-grid">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-list-check"></i> Recent Applications</h2>
+                        </div>
+                        <div class="recent-apps-list" id="dashboard-recent-apps">
+                            <!-- Populated dynamically -->
+                            <div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Page -->
+            <section id="page-profile" class="page-section">
+                <header class="page-header">
+                    <div>
+                        <h1>Candidate Profile</h1>
+                        <p class="subtitle">The Core Truth Layer for all tailored applications</p>
+                    </div>
+                </header>
+
+                <div class="profile-layout">
+                    <!-- Upload Section -->
+                    <div class="glass-card upload-card">
+                        <h2>Upload Resume</h2>
+                        <p class="card-desc">Upload your master Resume or CV (PDF format). CareerFlow will extract your skills, experience, and educational background to form your verified profile facts.</p>
+                        
+                        <div class="file-drop-zone" id="file-drop-zone">
+                            <input type="file" id="resume-input" accept=".pdf" style="display: none;">
+                            <div class="drop-zone-content">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <h3>Drag & Drop Resume PDF</h3>
+                                <p>or click to browse local files</p>
+                            </div>
+                        </div>
+                        <div id="upload-status" class="status-msg"></div>
+                    </div>
+
+                    <!-- Profile Information View -->
+                    <div class="profile-details-grid">
+                        
+                        <!-- Candidate Fact / Truth Layer Manager -->
+                        <div class="glass-card truth-layer-card">
+                            <div class="card-header">
+                                <h2><i class="fa-solid fa-shield-halved"></i> Candidate Truth Layer</h2>
+                                <button class="btn btn-secondary btn-sm" id="btn-add-fact"><i class="fa-solid fa-plus"></i> Add Fact</button>
+                            </div>
+                            <p class="card-desc">These are facts extracted from your documents. The AI is restricted to write applications using **ONLY** these facts, protecting you from hallucinated qualifications.</p>
+                            
+                            <div class="facts-list" id="facts-list-container">
+                                <!-- Populated dynamically -->
+                                <div class="empty-state-small">
+                                    <i class="fa-solid fa-file-invoice"></i>
+                                    <p>No facts available. Upload your resume to extract candidate facts.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Extracted Profile Data -->
+                        <div class="glass-card profile-details-card">
+                            <h2>Parsed Details</h2>
+                            <div id="parsed-profile-content">
+                                <div class="empty-state-small">
+                                    <i class="fa-solid fa-user-ninja"></i>
+                                    <p>Please upload a resume to view parsed structure.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <!-- Add Fact Modal -->
+                <div class="modal hidden" id="add-fact-modal">
+                    <div class="modal-content glass-card">
+                        <div class="modal-header">
+                            <h2>Add Truth Statement</h2>
+                            <button class="btn-close" id="add-fact-close"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        <form id="add-fact-form">
+                            <div class="form-group">
+                                <label for="fact-category">Category</label>
+                                <select id="fact-category" required>
+                                    <option value="Skills">Skills</option>
+                                    <option value="Experience">Experience</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Projects">Projects</option>
+                                    <option value="Achievements">Achievements</option>
+                                    <option value="Languages">Languages</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="fact-text">Factual Statement</label>
+                                <textarea id="fact-text" placeholder="e.g. 3 years experience writing Python backend APIs." required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="fact-source">Source of Fact</label>
+                                <input type="text" id="fact-source" placeholder="e.g. Master Resume, Git, Manual Entry" value="Manual Entry" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-full">Save Fact</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Matcher Page -->
+            <section id="page-match" class="page-section">
+                <header class="page-header">
+                    <div>
+                        <h1>Job Matcher</h1>
+                        <p class="subtitle">Add a target job to parse requirements and generate documents</p>
+                    </div>
+                </header>
+
+                <div class="matcher-layout">
+                    <!-- Job Input Card -->
+                    <div class="glass-card job-input-card">
+                        <h2>Target Job Details</h2>
+                        <p class="card-desc">Provide a job posting URL to automatically scrape and analyze it, or manually paste the job description text below.</p>
+                        
+                        <form id="job-matcher-form">
+                            <div class="form-group">
+                                <label for="job-url">Job URL (Scrapes description automatically)</label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-link"></i>
+                                    <input type="url" id="job-url" placeholder="https://careers.company.com/jobs/software-engineer">
+                                </div>
+                            </div>
+                            
+                            <div class="divider"><span>OR</span></div>
+                            
+                            <div class="form-group">
+                                <label for="job-text">Paste Job Description Text</label>
+                                <textarea id="job-text" placeholder="Paste the duties, roles, skills, and qualifications listed in the job posting..." rows="10"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-full" id="btn-start-matcher">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Process & Tailor Documents
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Matching Results Area -->
+                    <div class="glass-card match-results-card" id="match-results-container">
+                        <div class="empty-state">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                            <h3>Awaiting job details</h3>
+                            <p>Fill in the target job details on the left to initiate requirements analysis, scoring, and document generation.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Page -->
+            <section id="page-history" class="page-section">
+                <header class="page-header">
+                    <div>
+                        <h1>Application History</h1>
+                        <p class="subtitle">Track and review all generated documents and status logs</p>
+                    </div>
+                    <div class="history-filters">
+                        <button class="filter-chip active" data-status="all">All</button>
+                        <button class="filter-chip" data-status="READY">Ready</button>
+                        <button class="filter-chip" data-status="SUBMITTED">Submitted</button>
+                        <button class="filter-chip" data-status="FAILED">Failed</button>
+                    </div>
+                </header>
+
+                <div class="history-container" id="history-list-container">
+                    <!-- Populated dynamically -->
+                    <div class="loading-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading Application History...</div>
+                </div>
+
+                <!-- Expanded Application Details Modal/Drawer -->
+                <div class="drawer hidden" id="application-details-drawer">
+                    <div class="drawer-content glass-card">
+                        <div class="drawer-header">
+                            <h2 id="drawer-job-title">Senior Software Engineer</h2>
+                            <p id="drawer-company-name">Example Corp</p>
+                            <button class="btn-close" id="drawer-close"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                        
+                        <div class="drawer-body">
+                            <!-- Nav tabs -->
+                            <div class="drawer-tabs">
+                                <button class="tab-item active" data-tab="summary">Match Summary</button>
+                                <button class="tab-item" data-tab="resume">Tailored Resume</button>
+                                <button class="tab-item" data-tab="cover">Cover Letter</button>
+                                <button class="tab-item" data-tab="audit">Audit Log</button>
+                            </div>
+
+                            <!-- Tab pane: Summary -->
+                            <div class="tab-pane active" id="tab-summary">
+                                <div class="summary-score-row">
+                                    <div class="score-circle">
+                                        <svg viewBox="0 0 36 36" class="circular-chart purple">
+                                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                            <path class="circle" id="drawer-svg-score" stroke-dasharray="85, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        </svg>
+                                        <div class="score-text">
+                                            <span class="number" id="drawer-score-number">85%</span>
+                                            <span class="label">Match</span>
+                                        </div>
+                                    </div>
+                                    <div class="score-summary-text">
+                                        <h3>Match Quality Analysis</h3>
+                                        <p id="drawer-match-analysis">The candidate possesses Python and SQL backend qualifications...</p>
+                                    </div>
+                                </div>
+
+                                <div class="skills-comparison-grid">
+                                    <div class="skills-list-col">
+                                        <h4><i class="fa-solid fa-circle-check text-green"></i> Matched Skills</h4>
+                                        <ul class="skills-bullets" id="drawer-matched-skills">
+                                            <!-- list -->
+                                        </ul>
+                                    </div>
+                                    <div class="skills-list-col">
+                                        <h4><i class="fa-solid fa-triangle-exclamation text-orange"></i> Missing Skills</h4>
+                                        <ul class="skills-bullets" id="drawer-missing-skills">
+                                            <!-- list -->
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="drawer-actions" id="drawer-actions-panel">
+                                    <!-- Dynamic Action Button -->
+                                </div>
+                            </div>
+
+                            <!-- Tab pane: Tailored Resume -->
+                            <div class="tab-pane" id="tab-resume">
+                                <div class="code-header">
+                                    <span>tailored_resume.md</span>
+                                    <button class="btn btn-secondary btn-sm" id="btn-copy-resume"><i class="fa-solid fa-copy"></i> Copy</button>
+                                </div>
+                                <pre class="document-preview" id="preview-resume-text">Loading document...</pre>
+                            </div>
+
+                            <!-- Tab pane: Cover Letter -->
+                            <div class="tab-pane" id="tab-cover">
+                                <div class="code-header">
+                                    <span>cover_letter.md</span>
+                                    <button class="btn btn-secondary btn-sm" id="btn-copy-cover"><i class="fa-solid fa-copy"></i> Copy</button>
+                                </div>
+                                <pre class="document-preview" id="preview-cover-text">Loading document...</pre>
+                            </div>
+
+                            <!-- Tab pane: Audit Log -->
+                            <div class="tab-pane" id="tab-audit">
+                                <div class="audit-timeline" id="drawer-audit-timeline">
+                                    <!-- Timelines -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Page -->
+            <section id="page-settings" class="page-section">
+                <header class="page-header">
+                    <div>
+                        <h1>System Settings</h1>
+                        <p class="subtitle">Verify AI configurations, database engines, and access keys</p>
+                    </div>
+                </header>
+
+                <div class="settings-grid">
+                    <div class="glass-card settings-card">
+                        <h2>Backend Engine Status</h2>
+                        <div class="settings-list">
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <h4>Active LLM Provider</h4>
+                                    <p>Responsible for profile mapping, matches, and resume tailoring</p>
+                                </div>
+                                <span class="badge" id="setting-llm-provider">Gemini</span>
+                            </div>
+                            
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <h4>Database Mode</h4>
+                                    <p>Supabase PostgreSQL integration or Local SQLite fallback</p>
+                                </div>
+                                <span class="badge" id="setting-db-mode">SQLite</span>
+                            </div>
+
+                            <div class="settings-item">
+                                <div class="setting-info">
+                                    <h4>Storage Integration</h4>
+                                    <p>Saved file storage client for tailoring documents</p>
+                                </div>
+                                <span class="badge" id="setting-storage-mode">Local Disk</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card settings-card">
+                        <h2>Environment Configuration</h2>
+                        <p class="card-desc">To configure database engines or active access keys, modify the local <code>.env</code> file in your workspace directory and restart the FastAPI server.</p>
+                        <div class="code-preview-block">
+                            <pre># Supabase Configurations (Mandatory)
+SUPABASE_URL=your-supabase-project.supabase.co
+SUPABASE_KEY=your-supabase-service-role-key
+SUPABASE_DB_URL=postgresql://postgres:password@...</pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Application Logic Script -->
+    <script src="/js/app.js"></script>
+</body>
+</html>
