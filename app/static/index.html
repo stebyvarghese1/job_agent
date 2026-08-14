@@ -44,10 +44,6 @@
                     <i class="fa-solid fa-folder-open"></i>
                     <span>Application History</span>
                 </a>
-                <a href="#settings" class="nav-item" id="nav-settings">
-                    <i class="fa-solid fa-gears"></i>
-                    <span>Settings</span>
-                </a>
             </nav>
 
             <div class="user-badge" id="profile-short-badge">
@@ -403,57 +399,6 @@
                 </div>
             </section>
 
-            <!-- Settings Page -->
-            <section id="page-settings" class="page-section">
-                <header class="page-header">
-                    <div>
-                        <h1>System Settings</h1>
-                        <p class="subtitle">Verify AI configurations, database engines, and access keys</p>
-                    </div>
-                </header>
-
-                <div class="settings-grid">
-                    <div class="glass-card settings-card">
-                        <h2>Backend Engine Status</h2>
-                        <div class="settings-list">
-                            <div class="settings-item">
-                                <div class="setting-info">
-                                    <h4>Active LLM Provider</h4>
-                                    <p>Responsible for profile mapping, matches, and resume tailoring</p>
-                                </div>
-                                <span class="badge" id="setting-llm-provider">Gemini</span>
-                            </div>
-                            
-                            <div class="settings-item">
-                                <div class="setting-info">
-                                    <h4>Database Mode</h4>
-                                    <p>Supabase PostgreSQL integration or Local SQLite fallback</p>
-                                </div>
-                                <span class="badge" id="setting-db-mode">SQLite</span>
-                            </div>
-
-                            <div class="settings-item">
-                                <div class="setting-info">
-                                    <h4>Storage Integration</h4>
-                                    <p>Saved file storage client for tailoring documents</p>
-                                </div>
-                                <span class="badge" id="setting-storage-mode">Local Disk</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="glass-card settings-card">
-                        <h2>Environment Configuration</h2>
-                        <p class="card-desc">To configure database engines or active access keys, modify the local <code>.env</code> file in your workspace directory and restart the FastAPI server.</p>
-                        <div class="code-preview-block">
-                            <pre># Supabase Configurations (Mandatory)
-SUPABASE_URL=your-supabase-project.supabase.co
-SUPABASE_KEY=your-supabase-service-role-key
-SUPABASE_DB_URL=postgresql://postgres:password@...</pre>
-                        </div>
-                    </div>
-                </div>
-            </section>
 
         </main>
     </div>
