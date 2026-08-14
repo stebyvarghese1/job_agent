@@ -13,7 +13,6 @@ const state = {
 // DOM Content Loaded
 document.addEventListener("DOMContentLoaded", () => {
     initSPA();
-    loadConfig();
     loadProfile();
     loadApplications();
     setupEventListeners();
@@ -56,41 +55,6 @@ function navigateToPage(pageId) {
     window.location.hash = `#${pageId}`;
 }
 
-// Fetch System Config
-async function loadConfig() {
-    try {
-        const response = await fetch("/api/config");
-        if (response.ok) {
-            const config = await response.json();
-            state.config = config;
-            renderConfig();
-        }
-    } catch (err) {
-        console.error("Failed to load config:", err);
-    }
-}
-
-function renderConfig() {
-    if (!state.config) return;
-    
-    // Render in settings tab
-    const providerBadge = document.getElementById("setting-llm-provider");
-    const dbBadge = document.getElementById("setting-db-mode");
-    const storageBadge = document.getElementById("setting-storage-mode");
-    
-    if (providerBadge) {
-        providerBadge.textContent = state.config.llm_provider.toUpperCase();
-        providerBadge.className = `badge active`;
-    }
-    
-    if (dbBadge) {
-        dbBadge.textContent = state.config.db_mode.toUpperCase();
-    }
-    
-    if (storageBadge) {
-        storageBadge.textContent = state.config.storage_mode === "supabase" ? "SUPABASE STORAGE" : "LOCAL STORAGE";
-    }
-}
 
 // Load Candidate Profile
 async function loadProfile() {
